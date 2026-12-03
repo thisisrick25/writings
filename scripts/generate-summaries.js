@@ -112,7 +112,7 @@ function validateSummaryMDX(text) {
   let lastPos = 0;
 
   for (const h of headings) {
-    const regex = new RegExp(`\n##\\s+${h.replace(/\s+/g, '\\s+')}\\s*\n`, 'i');
+    const regex = new RegExp(`(?:^|\n)##\\s+${h.replace(/\s+/g, '\\s+')}\\s*\n`, 'i');
     const match = content.slice(lastPos).match(regex);
     if (!match) {
       throw new Error(`Missing or misordered heading: ## ${h}`);
