@@ -6,7 +6,7 @@ const NVIDIA_API_KEY = process.env.NVIDIA_API_KEY;
 const GITLAB_TOKEN = process.env.GITLAB_TOKEN;
 
 const NVIDIA_NIM_BASE = "https://integrate.api.nvidia.com/v1";
-const NVIDIA_NIM_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b";
+const NVIDIA_NIM_MODEL = "nvidia/nemotron-3-ultra-550b-a55b";
 
 // GraphQL Queries
 const GITHUB_GRAPHQL_QUERY = `query {
@@ -64,20 +64,28 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // Clean MDX output (strip markdown code blocks if the LLM includes them)
 function cleanMDX(text) {
   if (!text) return "";
-  // Remove wrapping ```mdx, ```markdown, or just ```
-  return text.replace(/^```[a-z]*\s*/i, "").replace(/\s*```$/, "");
+  let cleaned = text.trim();
+  // Remove any leading ```xxx\n or ```\n
+  cleaned = cleaned.replace(/^```[a-z]*\n/i, "").replace(/^```\n/i, "");
+  // Remove any trailing \n``` or ```
+  cleaned = cleaned.replace(/\n```$/, "").replace(/```$/, "");
+  // Handle inline fences without newlines
+  cleaned = cleaned.replace(/^```[a-z]*\s*/i, "").replace(/\s*```$/i, "");
+  return cleaned.trim();
 }
 
 // Validate MDX structure before saving
 function validateSummaryMDX(text) {
   const normalized = text.replace(/\r\n/g, "\n").trim();
-  const frontmatterEnd = normalized.indexOf("\n---\n", 4);
-
-  if (!normalized.startsWith("---\n") || frontmatterEnd === -1) {
+  // Allow whitespace around frontmatter delimiters
+  const frontmatterMatch = normalized.match(/^\s*---\s*\n([\s\S]*?)\n\s*---\s*\n/);
+  if (!frontmatterMatch) {
     throw new Error("Invalid MDX frontmatter delimiters");
   }
 
-  const frontmatter = normalized.slice(4, frontmatterEnd);
+  const frontmatter = frontmatterMatch[1];
+  const content = normalized.slice(frontmatterMatch[0].length);
+
   const fields = [
     "id",
     "source",
@@ -99,23 +107,20 @@ function validateSummaryMDX(text) {
     throw new Error("Invalid source frontmatter");
   }
 
-  const headings = [
-    "## What was done",
-    "## Impact",
-    "## Technical details",
-    "## Related issues",
-  ];
-  let previousIndex = frontmatterEnd;
+  // Check headings in order with flexible whitespace and case-insensitive matching
+  const headings = ["what was done", "impact", "technical details", "related issues"];
+  let lastPos = 0;
 
-  for (const heading of headings) {
-    const index = normalized.indexOf(`\n${heading}\n`, previousIndex);
-    if (index === -1) {
-      throw new Error(`Missing or misordered heading: ${heading}`);
+  for (const h of headings) {
+    const regex = new RegExp(`\n##\\s+${h.replace(/\s+/g, '\\s+')}\\s*\n`, 'i');
+    const match = content.slice(lastPos).match(regex);
+    if (!match) {
+      throw new Error(`Missing or misordered heading: ## ${h}`);
     }
-    previousIndex = index;
+    lastPos += match.index + match[0].length;
   }
 
-  if (normalized.includes("\n## Metadata\n")) {
+  if (/\n##\s+metadata\s*\n/i.test(content)) {
     throw new Error("Legacy Metadata section is not allowed");
   }
 
@@ -312,7 +317,8 @@ Evidence and writing rules:
 7. Avoid promotional filler such as "seamlessly", "future-proofing", and "enhances the ecosystem".
 8. Mention breaking changes only when explicitly supported; do not add "No breaking changes" routinely.
 9. Use backticks for identifiers, paths, commands, libraries, and versions.
-10. Return only MDX without fences or commentary, with a one-line YAML-valid summary and escaped double quotes.
+10. Do NOT wrap output in markdown code fences. Output raw MDX only.
+11. Return only MDX without fences or commentary, with a one-line YAML-valid summary and escaped double quotes.
 
 MDX Format Requirements:
 1. Start with the YAML frontmatter exactly as shown.
