@@ -1,0 +1,29 @@
+---
+id: 8737
+source: "github"
+repo: "sktime/sktime"
+title: "[ENH] add tests for TSC `evaluate` parallelization backends "
+url: "https://github.com/sktime/sktime/pull/8737"
+mergedAt: "2025-08-24T12:46:02Z"
+relatedIssues: ["https://github.com/sktime/sktime/issues/8703"]
+summary: "Parameterized the classification evaluate parallel backend test to run against all available backends instead of only loky."
+---
+
+## What was done
+- Imported `_get_parallel_test_fixtures` from `sktime.utils.parallel` into `sktime/classification/model_evaluation/tests/test_evaluate.py`.
+- Defined `BACKENDS = _get_parallel_test_fixtures("estimator")` to collect available parallel backend configurations.
+- Added `@pytest.mark.parametrize("backend", BACKENDS)` to `test_evaluate_parallel_backend`.
+- Replaced hardcoded `backend="loky"` and `backend_params={"n_jobs": -1}` with `**backend` in the `evaluate` call.
+- Normalized mixed line endings in the test file.
+
+## Impact
+- Classification `evaluate` tests now exercise all configured parallel backends rather than only `loky`.
+- Backend-specific failures in parallel evaluation are more likely to be caught by the test suite.
+
+## Technical details
+- The change is confined to `sktime/classification/model_evaluation/tests/test_evaluate.py`.
+- Each backend fixture is unpacked as keyword arguments into the `evaluate` function call.
+- The PR resolves issue #8703.
+
+## Related issues
+- [#8703](https://github.com/sktime/sktime/issues/8703)

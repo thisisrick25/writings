@@ -1,0 +1,28 @@
+---
+id: 584
+source: "github"
+repo: "brainglobe/brainglobe-atlasapi"
+title: "Update docstring format"
+url: "https://github.com/brainglobe/brainglobe-atlasapi/pull/584"
+mergedAt: "2025-08-14T10:06:48Z"
+relatedIssues: ["https://github.com/brainglobe/brainglobe-atlasapi/issues/581", "https://github.com/brainglobe/brainglobe-atlasapi/issues/582"]
+summary: "Updated docstrings across multiple modules to improve consistency and support Sphinx documentation generation."
+---
+
+## What was done
+- Added module-level docstrings to `bg_atlas.py`, `cli.py`, `core.py`, `descriptors.py`, `list_atlases.py`, `structure_class.py`, `structure_tree_util.py`, `update_atlases.py`, and `utils.py`.
+- Improved formatting, punctuation, and wording in existing method docstrings.
+- Removed unnecessary blank lines in several files.
+
+## Impact
+- Resolves pydocstyle errors for missing module, method, and magic method docstrings.
+- Supports consistent Sphinx documentation generation for public APIs.
+
+## Technical details
+- Fixed pydocstyle error codes D100, D102, D105, D200, D400, D401, D404, D406, and D407.
+- Converted one-line docstrings that spanned multiple lines into single-line format.
+- Updated docstring first lines to use imperative mood and end with a period.
+
+## Related issues
+- [#581](https://github.com/brainglobe/brainglobe-atlasapi/issues/581)
+- [#582](https://github.com/brainglobe/brainglobe-atlasapi/issues/582)

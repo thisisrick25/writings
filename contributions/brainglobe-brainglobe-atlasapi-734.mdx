@@ -1,0 +1,27 @@
+---
+id: 734
+source: "github"
+repo: "brainglobe/brainglobe-atlasapi"
+title: "feat: add validation for duplicate structure acronyms"
+url: "https://github.com/brainglobe/brainglobe-atlasapi/pull/734"
+mergedAt: "2026-01-12T17:31:53Z"
+relatedIssues: ["https://github.com/brainglobe/brainglobe-atlasapi/issues/666"]
+summary: "Adds validation to detect duplicate structure acronyms during atlas generation and raise an AssertionError."
+---
+
+## What was done
+- Added `validate_unique_acronyms` in `brainglobe_atlasapi/atlas_generation/validate_atlases.py` to check for duplicate acronyms in atlas structures.
+- Registered `validate_unique_acronyms` in `get_all_validation_functions()` and `validate_atlas()`.
+- Added `test_validate_unique_acronyms_fail` in `tests/atlasgen/test_validation.py` to verify the validation fails on duplicate acronyms.
+- Refined the error message to include the duplicate acronym and structure name, sorted for clarity.
+
+## Impact
+- Atlas generation now fails with an `AssertionError` when duplicate acronyms are detected.
+- Developers receive a meaningful error message listing the duplicate acronym and associated structure name.
+
+## Technical details
+- The function iterates through `atlas.structures`, tracks seen acronyms, and collects duplicates as `(acronym, name)` tuples.
+- Duplicate acronyms are incompatible because acronyms are used as primary keys to fetch region details.
+
+## Related issues
+- [#666](https://github.com/brainglobe/brainglobe-atlasapi/issues/666)
