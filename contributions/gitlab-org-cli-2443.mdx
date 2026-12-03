@@ -1,0 +1,30 @@
+---
+id: 2443
+source: "gitlab"
+repo: "gitlab-org/cli"
+title: "feat(token-cache): add token-cache commands for GitLab Agent tokens"
+url: "https://gitlab.com/gitlab-org/cli/-/merge_requests/2443"
+mergedAt: "2025-11-19T09:29:19Z"
+relatedIssues: ["https://gitlab.com/gitlab-org/cli/-/work_items/7953"]
+summary: "Adds `glab cluster agent token-cache` command group with `list` and `clear` subcommands to manage cached agent tokens from keyring and filesystem."
+---
+
+## What was done
+- Implemented `glab cluster agent token-cache list` to display cached tokens with filtering by agent IDs (`--agent`) and cache sources (`--keyring`, `--filesystem`)
+- Implemented `glab cluster agent token-cache clear` to remove cached tokens with optional server-side revocation (`--revoke`, default true)
+- Added command group under `glab cluster agent` for token cache management
+- Included documentation for the new commands
+
+## Impact
+- Users gain visibility into previously opaque cached credentials used by the Kubernetes credential plugin
+- Operators can selectively clear cached tokens for specific agents or cache backends
+- Token revocation on GitLab server is now configurable during cache clearing
+
+## Technical details
+- Commands integrate with existing token cache storage (keyring and filesystem)
+- Filtering supports multiple agent IDs via repeated `--agent` flags
+- Cache source selection allows targeting keyring, filesystem, or both
+- Revocation defaults to true but can be disabled with `--revoke=false`
+
+## Related issues
+- [#7953](https://gitlab.com/gitlab-org/cli/-/work_items/7953)

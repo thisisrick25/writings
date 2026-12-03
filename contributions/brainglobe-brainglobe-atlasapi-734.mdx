@@ -1,0 +1,30 @@
+---
+id: 734
+source: "github"
+repo: "brainglobe/brainglobe-atlasapi"
+title: "feat: add validation for duplicate structure acronyms"
+url: "https://github.com/brainglobe/brainglobe-atlasapi/pull/734"
+mergedAt: "2026-01-12T17:31:53Z"
+relatedIssues: ["https://github.com/brainglobe/brainglobe-atlasapi/issues/666"]
+summary: "Adds validation to detect duplicate structure acronyms during atlas generation, preventing conflicts since acronyms serve as primary keys for region lookups."
+---
+
+## What was done
+- Added `validate_unique_acronyms` function in `brainglobe_atlasapi/atlas_generation/validate_atlases.py` that checks for duplicate acronyms in atlas structures
+- Registered the validation in `get_all_validation_functions()` and `validate_atlas()` to run during atlas generation
+- Implemented duplicate detection using a `seen` set that tracks acronyms and collects duplicates with their structure names
+- Added `test_validate_unique_acronyms_fail` test that mocks structures with duplicate acronyms and verifies the validation fails with an informative error message
+- Improved error message to include both duplicate acronyms and their associated structure names, sorted for clarity
+
+## Impact
+- Atlas generation now fails early with a clear error if duplicate acronyms are present, preventing downstream issues with region lookups
+- Developers creating custom atlases receive actionable feedback listing the specific duplicate acronyms and structure names
+
+## Technical details
+- The validation iterates through `atlas.structures`, building a `seen` set and collecting duplicates as `(acronym, name)` tuples
+- Raises `AssertionError` with message `Duplicate acronyms found in atlas structures: [(acronym, name), ...]` when duplicates exist
+- The function returns `True` when all acronyms are unique, consistent with other validation functions in the module
+- Error message sorts duplicates alphabetically for consistent output
+
+## Related issues
+- [#666](https://github.com/brainglobe/brainglobe-atlasapi/issues/666)

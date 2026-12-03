@@ -1,0 +1,31 @@
+---
+id: 555
+source: "github"
+repo: "brainglobe/brainglobe-atlasapi"
+title: "Remove all references to the transformation to the BrainGlobe orientation"
+url: "https://github.com/brainglobe/brainglobe-atlasapi/pull/555"
+mergedAt: "2025-04-30T12:24:22Z"
+relatedIssues: ["https://github.com/brainglobe/brainglobe-atlasapi/issues/547"]
+summary: "Removes orientation transformation logic and metadata fields, requiring atlas data to be pre-oriented to ASR during generation."
+---
+
+## What was done
+- Removed `transformation_mat` parameter and `trasform_to_bg` key from `generate_metadata_dict` in `metadata_utils.py`
+- Eliminated orientation transformation logic from `wrapup_atlas_from_data`, adding an assertion that input data must be in `asr` orientation
+- Removed `orientation` field from the metadata template in `descriptors.py`
+- Updated `Atlas` class in `core.py` to use the `ATLAS_ORIENTATION` constant instead of reading orientation from metadata
+- Removed `brainglobe_space` dependency from `wrapup.py` since coordinate transformations are no longer performed
+
+## Impact
+- Atlas generators must now provide reference stacks, annotation volumes, and meshes pre-oriented to ASR (anterior-superior-right)
+- Metadata files no longer contain `orientation` or `trasform_to_bg` fields, reducing file size and complexity
+- Simplifies atlas generation pipeline by removing coordinate transformation logic
+
+## Technical details
+- The `wrapup_atlas_from_data` function now asserts `orientation == descriptors.ATLAS_ORIENTATION` ("asr") at the start
+- `AnatomicalSpace` instantiation and `map_stack_to`/`map_points_to` calls were removed from the wrapup process
+- `Atlas.orientation` property now returns the constant `ATLAS_ORIENTATION` instead of `self.metadata["orientation"]`
+- The `space_convention.transformation_matrix_to()` calculation was removed as it was only used for metadata
+
+## Related issues
+- [#547](https://github.com/brainglobe/brainglobe-atlasapi/issues/547)

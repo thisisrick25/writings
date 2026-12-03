@@ -1,0 +1,25 @@
+---
+id: 238
+source: "github"
+repo: "brainglobe/brainreg"
+title: "[Feature] Specify units for voxel sizes in napari plugin"
+url: "https://github.com/brainglobe/brainreg/pull/238"
+mergedAt: "2025-05-06T09:36:56Z"
+relatedIssues: ["https://github.com/brainglobe/brainreg/issues/223"]
+summary: "Added unit labels and tooltips to voxel size parameters in the napari plugin registration widget."
+---
+
+## What was done
+- Updated voxel size parameter labels to include units (e.g., "Voxel size (z, um)").
+- Added descriptive tooltips for each voxel size parameter (x, y, z) specifying micrometers.
+
+## Impact
+- Users can now see the expected unit (micrometers) directly in the UI labels.
+- Tooltips provide additional clarification for each dimension's voxel size input.
+
+## Technical details
+- Modified `brainreg/napari/register.py` to append ", um" to the `label` field for `z_pixel_um`, `y_pixel_um`, and `x_pixel_um`.
+- Added `tooltip` fields to the same parameter dictionaries with dimension-specific descriptions.
+
+## Related issues
+- [#223](https://github.com/brainglobe/brainreg/issues/223)

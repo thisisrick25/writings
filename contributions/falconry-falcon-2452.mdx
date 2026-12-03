@@ -1,0 +1,28 @@
+---
+id: 2452
+source: "github"
+repo: "falconry/falcon"
+title: "chore(sdist): migrate `project.license` to SPDX expression"
+url: "https://github.com/falconry/falcon/pull/2452"
+mergedAt: "2025-11-11T20:33:23Z"
+relatedIssues: ["https://github.com/falconry/falcon/issues/2451"]
+summary: "Migrates the project license metadata to SPDX-compliant format in pyproject.toml and updates the setuptools version requirement."
+---
+
+## What was done
+- Changed `project.license` from a table `{text = "Apache 2.0"}` to the SPDX expression `"Apache-2.0"`
+- Moved `license-files = ["LICENSE"]` from `[tool.setuptools]` to the project table
+- Updated the build-system `setuptools` requirement from `>=61` to `>=77.0.3`
+- Removed the redundant `"License :: OSI Approved :: Apache Software License"` classifier
+
+## Impact
+- Package metadata now conforms to the SPDX license standard for better tooling compatibility
+- Minimum setuptools version increased to 77.0.3 to support the modern license format
+
+## Technical details
+- The SPDX license identifier `Apache-2.0` replaces the human-readable string `Apache 2.0`
+- `license-files` is now declared at the project level per pyproject.toml specification
+- The OSI classifier was removed because the SPDX expression makes it redundant
+
+## Related issues
+- [#2451](https://github.com/falconry/falcon/issues/2451)

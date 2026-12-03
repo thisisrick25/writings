@@ -1,0 +1,30 @@
+---
+id: 329
+source: "github"
+repo: "brainglobe/brainglobe.github.io"
+title: "Built API docs from the docstrings using Sphinx+autodocs"
+url: "https://github.com/brainglobe/brainglobe.github.io/pull/329"
+mergedAt: "2025-08-27T09:31:42Z"
+relatedIssues: ["https://github.com/brainglobe/brainglobe.github.io/issues/4"]
+summary: "Added automated API documentation generation for brainglobe-atlasapi using Sphinx autodoc, with a script to fetch external repositories and updated CI workflow."
+---
+
+## What was done
+- Created `fetch_external.py` to clone or update Brainglobe dependency repositories (e.g., `brainglobe-atlasapi`, `brainglobe-space`) into `external/`
+- Updated `docs/source/conf.py` to add external package paths to `sys.path` and enable `sphinx.ext.autodoc`, `sphinx.ext.autosummary`, and `sphinx.ext.coverage`
+- Added `docs/source/api/brainglobe_atlasapi.rst` with `automodule` directives for `BrainGlobeAtlas` and `show_atlases`
+- Modified `.github/workflows/docs_build_and_deploy.yml` to set up Python 3.11, run `fetch_external.py`, then build Sphinx docs
+
+## Impact
+- API reference for `brainglobe-atlasapi` is now auto-generated from docstrings during documentation builds
+- Documentation workflow installs required external packages automatically, reducing manual setup
+- Contributors can extend API coverage to other Brainglobe packages by uncommenting paths in `conf.py`
+
+## Technical details
+- `fetch_external.py` uses `git clone`/`pull` for each repository; `pip install` step was added then removed in later commits
+- Sphinx `conf.py` inserts `../../external/brainglobe-atlasapi` into `sys.path`; other packages are prepared but commented out
+- Workflow runs `python fetch_external.py` before the `neuroinformatics-unit/actions/build_sphinx_docs@v2` action
+- API documentation uses reStructuredText (`.rst`) instead of MyST Markdown for `automodule` compatibility
+
+## Related issues
+- [#4](https://github.com/brainglobe/brainglobe.github.io/issues/4)

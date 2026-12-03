@@ -1,0 +1,31 @@
+---
+id: 2456
+source: "gitlab"
+repo: "gitlab-org/cli"
+title: "feat(gpg-key): add gpg-key management commands"
+url: "https://gitlab.com/gitlab-org/cli/-/merge_requests/2456"
+mergedAt: "2025-10-29T09:18:02Z"
+relatedIssues: ["https://gitlab.com/gitlab-org/cli/-/work_items/1052"]
+summary: "Adds four new GPG key management commands to glab CLI for adding, listing, retrieving, and deleting GPG keys."
+---
+
+## What was done
+- Implemented `glab gpg-key add [key-file]` to upload a GPG public key to the authenticated user's GitLab account
+- Implemented `glab gpg-key list [--show-id]` to display all GPG keys with optional key ID visibility
+- Implemented `glab gpg-key get <key-id>` to fetch details of a specific GPG key by its identifier
+- Implemented `glab gpg-key delete <key-id>` to remove a GPG key from the user's account
+- Added command documentation and help text for all four subcommands
+
+## Impact
+- Users can now manage GPG keys directly from the CLI without using the GitLab web interface
+- Enables automation of GPG key workflows in CI/CD pipelines and scripts
+- Completes the GPG key management feature set alongside existing SSH key commands
+
+## Technical details
+- Added new command structure under `cmd/gpg-key/` following existing CLI patterns
+- Implemented API client methods for GPG key CRUD operations in `api/gpg_keys.go`
+- Added table output formatting for list and get commands with configurable fields
+- Included input validation for key file paths and key ID formats
+
+## Related issues
+- [#1052](https://gitlab.com/gitlab-org/cli/-/work_items/1052)

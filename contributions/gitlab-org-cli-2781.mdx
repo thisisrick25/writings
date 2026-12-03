@@ -1,0 +1,27 @@
+---
+id: 2781
+source: "gitlab"
+repo: "gitlab-org/cli"
+title: "feat(stack): add git push options support to stack sync command"
+url: "https://gitlab.com/gitlab-org/cli/-/merge_requests/2781"
+mergedAt: "2026-02-04T20:33:46Z"
+relatedIssues: ["https://gitlab.com/gitlab-org/cli/-/work_items/8077"]
+summary: "Adds support for git push options to the glab stack sync command."
+---
+
+## What was done
+- Added git push options support to the `stack sync` command
+- Modified command parsing to accept and forward push flags
+- Updated relevant command files to handle the new options
+
+## Impact
+- Users can now pass git push options (like `--force-with-lease`, `--no-verify`) to `glab stack sync`
+- Improves flexibility for stack synchronization workflows
+
+## Technical details
+- Changes span 3 files in the stack command implementation
+- Options are passed through to the underlying git push operations
+- Maintains compatibility with existing stack sync behavior
+
+## Related issues
+- [#8077](https://gitlab.com/gitlab-org/cli/-/work_items/8077)

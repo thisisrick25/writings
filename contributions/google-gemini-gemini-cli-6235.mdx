@@ -1,0 +1,29 @@
+---
+id: 6235
+source: "github"
+repo: "google-gemini/gemini-cli"
+title: "fix(core): correctly consolidate multi-part text content"
+url: "https://github.com/google-gemini/gemini-cli/pull/6235"
+mergedAt: "2025-08-22T18:20:30Z"
+relatedIssues: ["https://github.com/google-gemini/gemini-cli/issues/4053"]
+summary: "Fixes chat history synchronization by consolidating adjacent text parts and filtering thought content from persistent history."
+---
+
+## What was done
+- Replaced `isTextContent` with `isFirstPartText` and `isLastPartText` helpers to precisely identify text parts at content boundaries
+- Updated consolidation logic in `recordHistory` to merge text from the last part of previous content with the first part of current content
+- Added `isThoughtContent` helper to yield thought parts in streaming responses while excluding them from stored history
+- Removed `isFunctionResponse` check that prevented empty model turns, ensuring strict user/model role alternation
+
+## Impact
+- Chat history maintains correct alternating roles after tool-use interactions
+- Stored history is more concise by merging adjacent text responses
+- Thought content no longer pollutes persistent history used for future `generateContent` calls
+
+## Technical details
+- Consolidation now checks `lastContent.parts[lastContent.parts.length - 1]` and `content.parts[0]` for text merging
+- Both helpers explicitly validate `role === 'model'` and exclude parts containing `functionCall`, `functionResponse`, `inlineData`, `fileData`, or `thought` properties
+- Empty model turns are now recorded when model returns no valid content, preventing history desynchronization
+
+## Related issues
+- [#4053](https://github.com/google-gemini/gemini-cli/issues/4053)

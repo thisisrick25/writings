@@ -1,0 +1,27 @@
+---
+id: 2747
+source: "gitlab"
+repo: "gitlab-org/cli"
+title: "fix(glrepo): use Host instead of Hostname in FromURL function"
+url: "https://gitlab.com/gitlab-org/cli/-/merge_requests/2747"
+mergedAt: "2026-01-25T10:04:02Z"
+relatedIssues: ["https://gitlab.com/gitlab-org/cli/-/work_items/8022"]
+summary: "Fixed URL host parsing to preserve non-standard port numbers in self-hosted GitLab instance URLs."
+---
+
+## What was done
+- Changed `u.Hostname()` to `u.Host` in the `FromURL` function in `internal/glrepo/repo.go` to retain port numbers from URLs
+- Updated existing test case "GDK with api_host" to expect `gdk.test:3443` instead of `gdk.test`
+- Added new test case "non-standard port without api_host" for URLs like `https://example.com:8443/owner/repo`
+
+## Impact
+- Self-hosted GitLab instances running on non-standard ports now resolve correctly in CLI commands
+- Existing functionality for standard URLs (without explicit ports) remains unchanged
+
+## Technical details
+- The `url.Hostname()` method strips port information while `url.Host` preserves the host:port combination
+- Change affects repository URL parsing used for API host detection in `glrepo` package
+- Unit tests verify both port preservation and backward compatibility with standard URLs
+
+## Related issues
+- [#8022](https://gitlab.com/gitlab-org/cli/-/work_items/8022)

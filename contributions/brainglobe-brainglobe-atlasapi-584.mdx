@@ -1,0 +1,32 @@
+---
+id: 584
+source: "github"
+repo: "brainglobe/brainglobe-atlasapi"
+title: "Update docstring format"
+url: "https://github.com/brainglobe/brainglobe-atlasapi/pull/584"
+mergedAt: "2025-08-14T10:06:48Z"
+relatedIssues: ["https://github.com/brainglobe/brainglobe-atlasapi/issues/581", "https://github.com/brainglobe/brainglobe-atlasapi/issues/582"]
+summary: "Standardized docstrings across nine modules to fix pydocstyle errors and enable Sphinx documentation generation."
+---
+
+## What was done
+- Added module-level docstrings to nine files including `bg_atlas.py`, `core.py`, `cli.py`, and `structure_class.py`
+- Fixed nine pydocstyle error codes (D100, D102, D105, D200, D400, D401, D404, D406, D407) across the codebase
+- Converted docstrings to imperative mood, added trailing periods, and corrected section formatting
+- Added detailed parameter and return value documentation for methods in `core.py` and `structure_class.py`
+- Removed unnecessary blank lines and improved overall docstring consistency
+
+## Impact
+- Enables successful Sphinx documentation builds by resolving all pydocstyle violations
+- Improves code maintainability with consistent, complete documentation for public APIs
+- Provides clearer module-level context for developers navigating the codebase
+
+## Technical details
+- Updated 9 files with 135 insertions and 32 deletions focused on docstring improvements
+- Added Google-style Args/Returns/Raises sections to methods like `mesh_from_structure`, `get_structure_mask`, and `Structure.__getitem__`
+- Fixed magic method docstrings (`__str__`, `__rich_console__`, `__getitem__`) to comply with D105
+- Corrected section header formatting (dashed underlines, newlines after section names) per D406/D407
+
+## Related issues
+- [#581](https://github.com/brainglobe/brainglobe-atlasapi/issues/581)
+- [#582](https://github.com/brainglobe/brainglobe-atlasapi/issues/582)

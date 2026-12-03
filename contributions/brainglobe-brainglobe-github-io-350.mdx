@@ -1,0 +1,26 @@
+---
+id: 350
+source: "github"
+repo: "brainglobe/brainglobe.github.io"
+title: "docs(brainglobe-space): standardize import alias in examples"
+url: "https://github.com/brainglobe/brainglobe.github.io/pull/350"
+mergedAt: "2025-08-07T10:25:28Z"
+relatedIssues: ["https://github.com/brainglobe/brainglobe.github.io/issues/344"]
+summary: "Standardizes the import alias for brainglobe_space from bg to bgs across all Python code examples in the documentation."
+---
+
+## What was done
+- Updated the import alias for `brainglobe_space` from `bg` to `bgs` in all Python code examples within the brainglobe-space documentation.
+- Modified 7 occurrences across stack mapping, anatomical space creation, transformation matrix generation, and section plotting examples.
+
+## Impact
+- Ensures consistent usage of the `bgs` alias throughout the brainglobe-space documentation.
+- Reduces confusion for users copying examples by standardizing on a single alias convention.
+
+## Technical details
+- Single file changed: `docs/source/documentation/brainglobe-space/index.md`.
+- Changes limited to code block imports and subsequent method calls (`map_stack_to`, `AnatomicalSpace`, `transformation_matrix_to`, `sections`, `axis_labels`).
+- No functional code changes; documentation-only update.
+
+## Related issues
+- [#344](https://github.com/brainglobe/brainglobe.github.io/issues/344)

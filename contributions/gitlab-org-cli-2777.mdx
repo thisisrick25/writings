@@ -1,0 +1,29 @@
+---
+id: 2777
+source: "gitlab"
+repo: "gitlab-org/cli"
+title: "chore: combine the integration test coverage with the unit test coverage"
+url: "https://gitlab.com/gitlab-org/cli/-/merge_requests/2777"
+mergedAt: "2026-10-02T14:23:53Z"
+relatedIssues: ["https://gitlab.com/gitlab-org/cli/-/work_items/8046"]
+summary: "Moves coverage reporting to a dedicated job that merges unit and integration test profiles into a single metric."
+---
+
+## What was done
+- Created a new `tests:coverage` job that declares the `coverage:` regex, replacing the unit-only reporting from `tests:unit`.
+- Implemented a `coverage-merge` Make target that concatenates `coverage-unit.out` and `coverage-integration.out` under a single `mode: atomic` header, relying on Go's `cover.ParseProfiles` to sum duplicate block counts.
+- Added a header-equality guard in `coverage-merge` that fails if the two profiles do not share the same covermode.
+- Preserved `tests:unit`'s JUnit report (`coverage-unit.xml`) so the merge request widget continues to show failed unit tests.
+
+## Impact
+- The reported coverage percentage now reflects both unit and integration test execution in canonical pipelines.
+- Community fork pipelines (which skip integration tests due to missing `GITLAB_TOKEN_TEST` and `GITLAB_TEST_HOST`) still report unit-only coverage.
+- No external merge tool (e.g., `gocovmerge`) is required; the solution uses only the Go standard library.
+
+## Technical details
+- Concatenation of text profiles is equivalent to a dedicated merge because `go tool cover -func` reads the combined file correctly with summed counts.
+- The `coverage-merge` target validates that both input files start with `mode: atomic` before merging, rejecting mismatched modes such as `set` or `count`.
+- The change modifies CI configuration and Makefile targets; application code is unaffected.
+
+## Related issues
+- [#8046](https://gitlab.com/gitlab-org/cli/-/work_items/8046)

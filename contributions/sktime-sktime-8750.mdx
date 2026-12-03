@@ -1,0 +1,31 @@
+---
+id: 8750
+source: "github"
+repo: "sktime/sktime"
+title: "[ENH] support for neuralforecast new versions"
+url: "https://github.com/sktime/sktime/pull/8750"
+mergedAt: "2026-01-03T22:54:19Z"
+relatedIssues: ["https://github.com/sktime/sktime/issues/8742"]
+summary: "Updates the NeuralForecast adapter to support neuralforecast v3.0.0+ while maintaining backward compatibility with earlier versions."
+---
+
+## What was done
+- Updated `pyproject.toml` to allow `neuralforecast>=1.6.4,<4.0.0` (previously capped at `<1.8.0`)
+- Added version-specific logic in `_NeuralForecastAdapter._instantiate_model` to handle breaking API changes in neuralforecast v3.0.0
+- Made `input_size` a required parameter for recurrent models (RNN, LSTM, GRU) when using neuralforecast v3.0.0+
+- Updated `NeuralForecast` constructor calls to use new parameter names (`models` instead of positional list, `scaler_type` instead of `local_scaler_type`) for v3.0.0+
+- Replaced `pkg_resources.parse_version` with `_check_soft_dependencies` for version detection
+
+## Impact
+- Users can now use neuralforecast v3.x models through sktime's forecasting interface
+- Existing code using neuralforecast <3.0.0 continues to work without modification
+- Recurrent models (RNN, LSTM, GRU) require `input_size` to be set when using neuralforecast v3.0.0+
+
+## Technical details
+- The adapter detects neuralforecast version at runtime and branches instantiation logic accordingly
+- For v3.0.0+, `input_size` validation ensures it is not `-1` for recurrent models (RNN, LSTM, GRU, DilatedRNN)
+- TCN and DilatedRNN are treated as window models (not recurrent) in v3.0.0+, so `input_size` is not required for them
+- The `h` parameter (forecast horizon) is passed consistently across versions
+
+## Related issues
+- [#8742](https://github.com/sktime/sktime/issues/8742)

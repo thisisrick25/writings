@@ -1,0 +1,31 @@
+---
+id: 2451
+source: "gitlab"
+repo: "gitlab-org/cli"
+title: "feat(members): add commands to manage project members"
+url: "https://gitlab.com/gitlab-org/cli/-/merge_requests/2451"
+mergedAt: "2025-10-28T12:06:40Z"
+relatedIssues: ["https://gitlab.com/gitlab-org/cli/-/work_items/7299"]
+summary: "Adds `glab repo members add` and `glab repo members remove` commands to manage project members with configurable access levels and expiration dates."
+---
+
+## What was done
+- Implemented `glab repo members add` command supporting username or user ID input with access levels (guest, reporter, developer, maintainer, owner) and optional expiration dates
+- Implemented `glab repo members remove` command supporting member removal by username or user ID
+- Added access level mapping for all GitLab permission levels with numeric values
+- Created extensive unit tests with HTTP mocking for API interactions and edge case coverage
+- Added documentation for the new member management commands
+
+## Impact
+- Users can now manage project members directly from the CLI without using the web UI
+- Automation scripts can programmatically add/remove members with specific permissions and expiration dates
+- Consistent member management workflow aligned with existing `glab repo` command structure
+
+## Technical details
+- Commands integrate with GitLab's Members API endpoints for project membership operations
+- Input validation handles both username strings and numeric user IDs
+- Access level flags map to GitLab's integer-based permission system (10=guest, 20=reporter, 30=developer, 40=maintainer, 50=owner)
+- Test suite includes mock HTTP responses for success, not found, and permission error scenarios
+
+## Related issues
+- [#7299](https://gitlab.com/gitlab-org/cli/-/work_items/7299)
